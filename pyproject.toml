@@ -54,7 +54,7 @@ chm = [
 # tools/offline/test_offline_site.py: loads the offline bundle from file://
 # in headless Chromium and records every request that leaves the disk.
 # Browsers install separately: `uv run playwright install chromium`.
-offline = ["playwright==1.65.2"]
+offline = ["playwright==1.65.3"]
 
 [tool.uv]
 # A plain `uv sync` installs these, so the CHM and offline tests run rather than skip.
