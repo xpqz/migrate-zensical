@@ -1,3 +1,9 @@
+/* Hide dark-mode-only images in the light-only CHM viewer */
+img[src$="#only-dark"],
+img[src$="#gh-dark-mode-only"] {
+    display: none;
+}
+
 .toolbar-icon {
     width: 16px;
     height: 16px;

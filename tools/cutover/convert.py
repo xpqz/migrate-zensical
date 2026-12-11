@@ -348,7 +348,7 @@ def _h1_attr_list(attrs):
     return " ".join(tokens)
 
 
-def transform_markdown(text, page_rel_path):
+def transform_markdown(text, page_rel_path, dark_images=()):
     """Run the content transform pipeline over one page's Markdown.
 
     page_rel_path is the page's POSIX path relative to docs/, used to compute
@@ -363,7 +363,10 @@ def transform_markdown(text, page_rel_path):
     text = transforms.replace_shaded_defaults(text)
     text = transforms.simplify_table_markup(text)
     img_dir = transforms.relative_to_page(page_rel_path, transforms.TOOLBAR_IMG_DIR)
-    return transforms.replace_toolbar_icons(text, img_dir)
+    text, used = transforms.replace_toolbar_icons(text, img_dir)
+    if dark_images:
+        text = transforms.add_dark_mode_images(text, page_rel_path, dark_images)
+    return text, used
 
 
 def _remove(path):
@@ -472,12 +475,19 @@ def transform_pages(docs, overlay=CONTENT_OVERLAY):
         p.stem[len("tbt-") :]
         for p in (Path(overlay) / transforms.TOOLBAR_IMG_DIR).glob("tbt-*.png")
     }
+    dark_images = {
+        p.as_posix()
+        for p in overlay_files(overlay)
+        if p.stem.endswith("-dark")
+    }
     preserved = [docs / name for name in PRESERVED_DIRS]
     for md_file in sorted(docs.rglob("*.md")):
         if any(root in md_file.parents for root in preserved):
             continue
         text = md_file.read_text(encoding="utf-8")
-        rewritten, icons = transform_markdown(text, md_file.relative_to(docs).as_posix())
+        rewritten, icons = transform_markdown(
+            text, md_file.relative_to(docs).as_posix(), dark_images=dark_images
+        )
         missing = icons - provided_icons
         if missing:
             raise ValueError(

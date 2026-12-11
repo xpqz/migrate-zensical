@@ -514,3 +514,69 @@ def replace_toolbar_icons(text, img_dir_rel):
         return _ICON_SPAN_RE.sub(icon, line)
 
     return _map_prose_lines(text, rewrite), used
+
+
+# --- dark-mode image pairs ---------------------------------------------
+
+# Markdown image `![alt](target)` with an optional attr_list `{...}` directly
+# after the closing parenthesis.
+_MD_IMAGE_RE = re.compile(
+    r"!\[(?P<alt>[^\]]*)\]\((?P<target>[^)\s]+)\)(?P<attrs>\{[^}\n]*\})?"
+)
+_ATTR_ID_RE = re.compile(r"(?:^|\s)#[A-Za-z0-9_-]+")
+
+
+def _strip_attr_ids(attrs):
+    """Drop `#id` tokens from an attr_list block so paired images don't emit
+    duplicate HTML ids. Returns "" when no attributes remain."""
+    if not attrs:
+        return ""
+    inner = attrs[1:-1]
+    colon = inner.startswith(":")
+    body = inner[1:] if colon else inner
+    cleaned = _ATTR_ID_RE.sub("", body).strip()
+    if not cleaned:
+        return ""
+    return "{: " + cleaned + "}" if colon else "{ " + cleaned + " }"
+
+
+def add_dark_mode_images(text, page_rel_path, dark_images):
+    """Pair images that have a `-dark.<ext>` sibling in `dark_images` using
+    Zensical's built-in `#only-light` / `#only-dark` fragment selectors.
+
+    `dark_images` is a set of docs-relative POSIX paths (e.g.
+    `language-reference-guide/img/atop-composition-dark.png`). Idempotent:
+    images that already carry a `#` fragment are left alone.
+    """
+    if not dark_images:
+        return text
+
+    page_dir = posixpath.dirname(page_rel_path)
+
+    def rewrite(line):
+        def pair(match):
+            alt = match.group("alt")
+            target = match.group("target")
+            attrs = match.group("attrs") or ""
+            if "#" in target or target.startswith(("http://", "https://", "data:")):
+                return match.group(0)
+            stem, ext = posixpath.splitext(target)
+            if not ext:
+                return match.group(0)
+            dark_target = f"{stem}-dark{ext}"
+            resolved = posixpath.normpath(
+                dark_target.lstrip("/")
+                if dark_target.startswith("/")
+                else posixpath.join(page_dir, dark_target)
+            )
+            if resolved not in dark_images:
+                return match.group(0)
+            dark_attrs = _strip_attr_ids(attrs)
+            return (
+                f"![{alt}]({target}#only-light){attrs}"
+                f"![{alt}]({dark_target}#only-dark){dark_attrs}"
+            )
+
+        return _MD_IMAGE_RE.sub(pair, line)
+
+    return _map_prose_lines(text, rewrite)

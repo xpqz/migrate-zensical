@@ -307,3 +307,56 @@ def test_unknown_toolbar_sprite_offset_is_an_error():
 def test_relative_to_page_computes_posix_paths_from_the_page_directory():
     assert t.relative_to_page("windows-ui-guide/tracer.md", "windows-ui-guide/img") == "img"
     assert t.relative_to_page("windows-ui-guide/tracer/index.md", "windows-ui-guide/img") == "../img"
+
+
+# --- dark-mode image pairs ---------------------------------------------
+
+
+def test_dark_mode_images_pairs_matching_image_and_preserves_style():
+    dark = {"language-reference-guide/img/atop-composition-dark.png"}
+    text = '![Atop](../img/atop-composition.png){: style="max-height: 16em"}\n'
+    out = t.add_dark_mode_images(
+        text, "language-reference-guide/primitive-operators/function-composition.md", dark
+    )
+    assert out == (
+        '![Atop](../img/atop-composition.png#only-light){: style="max-height: 16em"}'
+        '![Atop](../img/atop-composition-dark.png#only-dark){: style="max-height: 16em"}\n'
+    )
+    # Idempotent on re-run
+    assert (
+        t.add_dark_mode_images(
+            out, "language-reference-guide/primitive-operators/function-composition.md", dark
+        )
+        == out
+    )
+
+
+def test_dark_mode_images_strips_id_from_dark_copy_to_avoid_duplicates():
+    dark = {"net-framework-interface-guide/img/d-actfns-structure-dark.png"}
+    text = "![Structure](../img/d-actfns-structure.png){ #structure }\n"
+    out = t.add_dark_mode_images(
+        text, "net-framework-interface-guide/writing-aspnet-webpages/workspace-behind.md", dark
+    )
+    assert out == (
+        "![Structure](../img/d-actfns-structure.png#only-light){ #structure }"
+        "![Structure](../img/d-actfns-structure-dark.png#only-dark)\n"
+    )
+
+
+def test_dark_mode_images_leaves_unmatched_and_fenced_code_untouched():
+    dark = {"windows-ui-guide/img/editor-match-case-icon-dark.png"}
+    text = (
+        "|![](img/trace-theme-21-00.png) ![](img/editor-match-case-icon.png) Match case|\n"
+        "```md\n"
+        "![](img/editor-match-case-icon.png)\n"
+        "```\n"
+    )
+    out = t.add_dark_mode_images(text, "windows-ui-guide/editor.md", dark)
+    assert out == (
+        "|![](img/trace-theme-21-00.png) "
+        "![](img/editor-match-case-icon.png#only-light)"
+        "![](img/editor-match-case-icon-dark.png#only-dark) Match case|\n"
+        "```md\n"
+        "![](img/editor-match-case-icon.png)\n"
+        "```\n"
+    )

@@ -95,9 +95,9 @@ Class or namespace script<br>![](img/editor-toolbar-script.png)
 |![](img/trace-theme-16-00.png) ![](img/editor-next-match-icon.png) Search for Next Match|Locates the next occurrence of the search text|
 |![](img/trace-theme-15-00.png) ![](img/editor-previous-match-icon.png) Search for Previous Match|Locates the previous occurrence of the search|
 |![](img/trace-theme-17-00.png) ![](img/editor-search-hidden-text-icon.png) Search hidden text|Determines whether or not the search examines collapsed blocks|
-|![](img/trace-theme-21-00.png) ![](img/editor-match-case-icon.png) Match case|Specifies whether or not the search is case-sensitive|
-|![](img/trace-theme-22-00.png) ![](img/editor-match-whole-word-icon.png) Match whole word|Specifies whether or not the search matches a whole word|
-|![](img/trace-theme-23-00.png) ![](img/editor-use-regular-expressions-icon.png) Use Regular Expressions|Specifies whether or not the search uses PCRE regular expressions|
+|![](img/trace-theme-21-00.png) ![](img/editor-match-case-icon.png#only-light)![](img/editor-match-case-icon-dark.png#only-dark) Match case|Specifies whether or not the search is case-sensitive|
+|![](img/trace-theme-22-00.png) ![](img/editor-match-whole-word-icon.png#only-light)![](img/editor-match-whole-word-icon-dark.png#only-dark) Match whole word|Specifies whether or not the search matches a whole word|
+|![](img/trace-theme-23-00.png) ![](img/editor-use-regular-expressions-icon.png#only-light)![](img/editor-use-regular-expressions-icon-dark.png#only-dark) Use Regular Expressions|Specifies whether or not the search uses PCRE regular expressions|
 |![](img/trace-theme-18-00.png) ![](img/editor-refactor-method-icon.png) Refactor text as method|Inserts a Method template for the selected name|
 |![](img/trace-theme-19-00.png) ![](img/editor-refactor-field-icon.png) Refactor text as field|Inserts a Field template for the selected name|
 |![](img/trace-theme-20-00.png) ![](img/editor-refactor-property-icon.png) Refactor text as property|Inserts a Property template for the selected name|

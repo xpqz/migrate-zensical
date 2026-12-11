@@ -250,5 +250,5 @@ The array notation can be described in this form, where `expression` is any trad
     space ::= '(' sep? ( name ':' value ( sep name ':' value )* )? sep? ')'
     sep   ::= [⋄#x000A#x000D#x0085]+
 
-![Syntax diagram](../../img/array-notation-syntax.png)
+![Syntax diagram](../../img/array-notation-syntax.png#only-light)![Syntax diagram](../../img/array-notation-syntax-dark.png#only-dark)
 <!-- Eventually replace with Mermaid diagram. -->

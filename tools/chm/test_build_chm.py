@@ -237,3 +237,21 @@ def test_classifier_below_title_is_part_of_it(tmp_path):
     assert build_chm.extract_headers(str(page)) == ["Abort Method 103"]
     page.write_text("# Abort\n\nAborts things.\n", encoding="utf-8")
     assert build_chm.extract_headers(str(page)) == ["Abort"]
+
+
+def test_dark_mode_images_are_dropped_for_chm(tmp_path):
+    html = (
+        '<p><img alt="Atop" src="../img/atop.png#only-light" style="max-height: 16em"/>'
+        '<img alt="Atop" src="../img/atop-dark.png#only-dark" style="max-height: 16em"/></p>'
+    )
+    soup = BeautifulSoup(build_chm.strip_dark_mode_images(html), "html.parser")
+    imgs = soup.find_all("img")
+    assert len(imgs) == 1
+    assert imgs[0]["src"] == "../img/atop.png"
+
+    md = tmp_path / "page.md"
+    md.write_text(
+        "![A](../img/a.png#only-light)![A](../img/a-dark.png#only-dark)\n",
+        encoding="utf-8",
+    )
+    assert build_chm.find_image_references_in_markdown([str(md)]) == {"a.png"}

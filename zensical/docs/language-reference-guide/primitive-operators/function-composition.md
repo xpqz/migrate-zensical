@@ -8,18 +8,18 @@ Function composition refers to the "gluing" together of two functions using a dy
 
 _Atop_: `{R}←{X}f⍤g Y`
 
-![Function composition diagram for atop](../img/atop-composition.png){: style="max-height: 16em"}
+![Function composition diagram for atop](../img/atop-composition.png#only-light){: style="max-height: 16em"}![Function composition diagram for atop](../img/atop-composition-dark.png#only-dark){: style="max-height: 16em"}
 
 _Behind_: `{R}←{X}f⍛g Y`
 
-![Function composition diagram for monadic behind](../img/behind-monadic-composition.png){: style="max-height: 16em"}
+![Function composition diagram for monadic behind](../img/behind-monadic-composition.png#only-light){: style="max-height: 16em"}![Function composition diagram for monadic behind](../img/behind-monadic-composition-dark.png#only-dark){: style="max-height: 16em"}
 
-![Function composition diagram for dyadic behind](../img/behind-dyadic-composition.png){: style="max-height: 16em"}
+![Function composition diagram for dyadic behind](../img/behind-dyadic-composition.png#only-light){: style="max-height: 16em"}![Function composition diagram for dyadic behind](../img/behind-dyadic-composition-dark.png#only-dark){: style="max-height: 16em"}
 
 _Beside_: `{R}←{X}f∘g Y`
 
-![Function composition diagram for beside](../img/beside-composition.png){: style="max-height: 16em"}
+![Function composition diagram for beside](../img/beside-composition.png#only-light){: style="max-height: 16em"}![Function composition diagram for beside](../img/beside-composition-dark.png#only-dark){: style="max-height: 16em"}
 
 _Over_: `{R}←{X}f⍥g Y`
 
-![Function composition diagram for over](../img/over-composition.png){: style="max-height: 16em"}
+![Function composition diagram for over](../img/over-composition.png#only-light){: style="max-height: 16em"}![Function composition diagram for over](../img/over-composition-dark.png#only-dark){: style="max-height: 16em"}

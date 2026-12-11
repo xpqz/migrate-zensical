@@ -39,7 +39,7 @@ The length of `R` is `+/X` (after possible extension).
 
 The above examples may be explained pictorially by the diagram below.
 
-![partitioned enclose](../img/partitioned-enclose.png)
+![partitioned enclose](../img/partitioned-enclose.png#only-light)![partitioned enclose](../img/partitioned-enclose-dark.png#only-dark)
 
 ## Further Examples
 ```apl

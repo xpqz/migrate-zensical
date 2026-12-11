@@ -657,6 +657,7 @@ def convert_to_html(
         body = body.replace("``", "")  # Empty code blocks aren't rendered correctly
 
         body = fix_links_html(body, version=version)
+        body = strip_dark_mode_images(body)
         body = remove_footnote_backlinks(body)
         body = make_footnote_urls_clickable(body)
         body = fix_key_notation_link(body, newname)
@@ -1045,6 +1046,18 @@ def fix_links_html(html: str, version: str = None) -> str:
     return str(soup)
 
 
+def strip_dark_mode_images(html: str) -> str:
+    """Drop `#only-dark` images and strip `#only-light` fragments for CHM."""
+    soup = BeautifulSoup(html, "html.parser")
+    for img in soup.find_all("img", src=True):
+        src = img["src"]
+        if src.endswith(("#only-dark", "#gh-dark-mode-only")):
+            img.decompose()
+        elif src.endswith(("#only-light", "#gh-light-mode-only")):
+            img["src"] = src.split("#", 1)[0]
+    return str(soup)
+
+
 def remove_footnote_backlinks(html: str) -> str:
     """
     Remove linking aspects from footnotes:
@@ -1249,12 +1262,16 @@ def find_image_references_in_markdown(md_files: List[str]) -> set:
                 # Find Markdown-style image references
                 for match in re.findall(md_img_pattern, content):
                     if not match.startswith(("http:", "https:", "data:")):
-                        image_refs.add(os.path.basename(match))
+                        if match.endswith(("#only-dark", "#gh-dark-mode-only")):
+                            continue
+                        image_refs.add(os.path.basename(match.split("#", 1)[0]))
 
                 # Find HTML-style image references
                 for match in re.findall(html_img_pattern, content):
                     if not match.startswith(("http:", "https:", "data:")):
-                        image_refs.add(os.path.basename(match))
+                        if match.endswith(("#only-dark", "#gh-dark-mode-only")):
+                            continue
+                        image_refs.add(os.path.basename(match.split("#", 1)[0]))
         except Exception as e:
             print(f"Warning: Could not check images in {file}: {e}")
 

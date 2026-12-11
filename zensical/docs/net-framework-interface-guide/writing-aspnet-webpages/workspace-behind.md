@@ -8,7 +8,7 @@ A similar technique is employed when the code behind the web page is implemented
 
 The two workspaces are called **actfns.dws** and **proj.dws**. The original code used the Dyalog GUI to display an input form, collect and validate the user's input, and calculate and display the results. The original logic supported field level validation, and results were immediately recalculated whenever any field was changed. With some exceptions, this has been changed so that the user must press a button to tell the system to recalculate the results. This approach is more appropriate in an Internet application, especially when connection speed is low. Apart from this change, the applications run approximately as originally designed.
 
-![Structure of the web application](../img/d-actfns-structure.png){ #structure }
+![Structure of the web application](../img/d-actfns-structure.png#only-light){ #structure }![Structure of the web application](../img/d-actfns-structure-dark.png#only-dark)
 
 [](#structure) illustrates the structure of the web application and the various files involved. The starting page, **actfns.htm**, provides a menu of options that link to various **.aspx** web pages. These pages are linked to one of the two workspaces through the <code class="language-nonAPL">src=""</code> declaration.
 

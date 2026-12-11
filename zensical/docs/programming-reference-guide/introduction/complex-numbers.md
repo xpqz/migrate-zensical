@@ -87,7 +87,7 @@ The basic set of circular functions `X○Y` cater for complex values in `Y`, whi
 
 In comparing two complex numbers `X` and `Y,` `X=Y` is 1 if the magnitude of `X-Y` does not exceed `⎕CT` times the larger of the magnitudes of `X` and `Y`; geometrically, `X=Y` if the number smaller in magnitude lies on or within a circle centred on the one with larger magnitude, having radius `⎕CT` times the larger magnitude.
 
-![comparison](../img/comparison.png)
+![comparison](../img/comparison.png#only-light)![comparison](../img/comparison-dark.png#only-dark)
 
 As with real values, complex values sufficiently close to Boolean or integral values are accepted by functions which require Boolean or integral values. For example:
 ```apl
