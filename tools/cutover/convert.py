@@ -102,13 +102,6 @@ PRESERVED_DIRS = frozenset({docsite.ASSET_DIR})
 # corpus renders maths, so no copy is carried over.
 MATHJAX_REL = Path("javascripts") / "mathjax.js"
 
-# Theme override providing the outdated-version warning banner. Kept in a
-# top-level overrides/ (not under docs/, where it would be published as a stray
-# static file) and pointed at by theme.custom_dir. The template is a committed
-# project artefact, copied into the generated project.
-OVERRIDES_DIR = "overrides"
-OVERRIDE_TEMPLATE = TOOLS_DIR / OVERRIDES_DIR / "main.html"
-
 # The house build configuration with the generated regions as placeholders.
 TOML_TEMPLATE = TOOLS_DIR / "zensical.toml.template"
 
@@ -504,9 +497,9 @@ def copy_content(source, output, mounts, overlay=CONTENT_OVERLAY):
     <dir>/docs/* copies to <output>/docs/<alias>/* for every {alias: dir} in
     mounts; root docs/* to <output>/docs/*. No javascripts/mathjax.js is
     carried over. Every copied Markdown page then goes through
-    transform_markdown, the overlay is laid over the result, and the
-    committed theme override is placed in a top-level overrides/
-    (theme.custom_dir).
+    transform_markdown, and the overlay is laid over the result. The
+    outdated-version banner is not placed here: theme.custom_dir points into
+    the house style, which carries it.
 
     The house style (PRESERVED_DIRS) is neither copied nor transformed:
     regeneration wipes only the paths convert owns, so orphaned and stray
@@ -529,12 +522,6 @@ def copy_content(source, output, mounts, overlay=CONTENT_OVERLAY):
     remove_mathjax(docs, mounts)
     transform_pages(docs, overlay)
     apply_overlay(overlay, docs)
-
-    # Place the theme override (the outdated-version warning banner) that
-    # theme.custom_dir points at.
-    override_dir = output / OVERRIDES_DIR
-    override_dir.mkdir(parents=True)
-    shutil.copy2(OVERRIDE_TEMPLATE, override_dir / "main.html")
 
 
 def render_zensical_toml(merged, template_text):

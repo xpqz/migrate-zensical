@@ -107,18 +107,15 @@ def test_does_not_rewrite_markdown_inside_the_asset_directories(source_tree, out
     assert (sub / "README.md").read_text(encoding="utf-8") == raw
 
 
-def test_places_the_version_warning_theme_override(source_tree, out_dir, overlay):
+def test_leaves_the_version_warning_banner_to_the_house_style(source_tree, out_dir, overlay):
+    # The outdated-version banner (main.html) lives in the house style's
+    # theme/ directory, which theme.custom_dir points at; convert places no
+    # override of its own.
     run(source_tree, out_dir, overlay)
-    override = out_dir / "overrides" / "main.html"
-    assert override.is_file()
-    text = override.read_text(encoding="utf-8")
-    assert 'extends "base.html"' in text
-    assert "block outdated" in text
-    # The block must carry the warning and a link to latest, not be empty (an
-    # empty outdated block renders a blank banner, the no-op this exists to
-    # prevent).
-    assert "<a " in text
-    assert "latest" in text.lower()
+    assert not (out_dir / "overrides").exists()
+    assert read_toml(out_dir)["theme"]["custom_dir"] == (
+        "docs/documentation-theme-zensical/theme"
+    )
 
 
 def test_rewrites_raw_html_title_to_plain_heading_and_classifier(source_tree, out_dir, overlay):
@@ -456,20 +453,27 @@ def test_zensical_toml_takes_the_house_configuration_from_the_template(
     project = (run(source_tree, out_dir, overlay), read_toml(out_dir))[1]
     assert entry_names(project["plugins"]) == ["search"]
     assert project["extra_css"] == ["documentation-theme-zensical/css/dyalog.css"]
-    # The submodule's README and LICENCE are repository files, not site pages.
+    # The submodule's README, LICENCE, example configuration and theme
+    # directory are repository files, not site pages.
     assert project["exclude_docs"].split() == [
         "/documentation-theme-zensical/README.md",
         "/documentation-theme-zensical/LICENCE",
+        "/documentation-theme-zensical/zensical.example.toml",
+        "/documentation-theme-zensical/theme/",
     ]
     assert "extra_javascript" not in project
     assert project["site_url"] == "https://docs.dyalog.com/"
-    assert project["theme"]["custom_dir"] == "overrides"
-    assert project["theme"]["variant"] == "classic"
-    assert project["theme"]["font"] is False
+    # The variant, logo, favicon, fonts and palettes are the house style's
+    # defaults (theme/mkdocs_theme.yml), read through custom_dir.
+    assert project["theme"]["custom_dir"] == "docs/documentation-theme-zensical/theme"
+    for inherited in ("variant", "logo", "favicon", "font", "palette"):
+        assert inherited not in project["theme"]
     assert "content.code.copy" in project["theme"]["features"]
     assert "navigation.footer" not in project["theme"]["features"]
-    assert [p["scheme"] for p in project["theme"]["palette"]] == ["default", "slate"]
     assert "Zensical" in project["copyright"]
+    assert [s["icon"].rsplit("/", 1)[-1] for s in project["extra"]["social"]] == [
+        "bluesky", "facebook-f", "github", "instagram", "linkedin-in", "mastodon", "youtube",
+    ]
 
 
 def test_zensical_toml_keeps_the_template_comments(source_tree, out_dir, overlay):

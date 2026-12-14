@@ -180,7 +180,7 @@ def test_commit_b_content_matches_the_conversion(upstream, tooling, tmp_path):
 
     docs = tree_digest(upstream / "docs")
     assert docs == tree_digest(oracle / "docs")
-    assert tree_digest(upstream / "overrides") == tree_digest(oracle / "overrides")
+    assert not (upstream / "overrides").exists()
     # zensical.toml is the conversion's, apart from the lines the cutover sets
     # deliberately: edit_uri and the version (asserted on their own below).
     deliberate = ("edit_uri = ", "repo_url = ", "version_")
@@ -313,7 +313,7 @@ def test_commit_b_layout(upstream, tooling):
     assert top == {
         ".gitattributes", ".github", ".gitignore", ".gitmodules", ".python-version",
         ".vscode", "CONTRIBUTE.md", "LICENCE", "README.md", "docs", "known-issues.txt",
-        "overrides", "pyproject.toml", "tools", "unlisted-pages.txt", "uv.lock",
+        "pyproject.toml", "tools", "unlisted-pages.txt", "uv.lock",
         "zensical.toml",
     }
     # MkDocs-only and Docker files are gone, the guide directories with them.

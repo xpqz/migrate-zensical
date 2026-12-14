@@ -15,15 +15,34 @@ edit_uri = "edit/main/zensical/docs"
 # keyboard-operable where an href-less <a> is not. dyalog.css strips the
 # control chrome so it still reads as inline text. The onclick avoids single
 # quotes because `copyright` is a TOML literal string — hence the data-*
-# strings.
-copyright = 'Made with <a href="https://zensical.org/" target="_blank" rel="noopener"><strong>Zensical</strong></a><br/>Copyright &copy; 1982-$CURRENT_YEAR <strong><a href="https://dyalog.com" target="_blank" rel="noopener">Dyalog Limited</a></strong> (<button type="button" class="copy" title="Copy build info to the clipboard" data-done="copied" data-fail="copy failed" onclick="var b=this,s=b.nextElementSibling;navigator.clipboard?navigator.clipboard.writeText(b.textContent.trim()).then(function(){s.textContent=b.dataset.done},function(){s.textContent=b.dataset.fail}):s.textContent=b.dataset.fail">$BUILD_DATE $GIT_INFO</button><span class="copy-status" role="status"></span>).<br/>Except where otherwise noted, content on this site is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><strong>Creative Commons Attribution 4.0 International</strong></a> licence.'
+# strings. The text is kept in step with the house style's
+# zensical.example.toml.
+copyright = '''
+Made with <a href="https://zensical.org/" target="_blank" rel="noopener"><strong>Zensical</strong></a><br/>
+Copyright &copy; 1982-$CURRENT_YEAR
+<strong><a href="https://dyalog.com" target="_blank" rel="noopener">Dyalog Limited</a></strong>
+(<button type="button" class="copy" title="Copy build info to the clipboard"
+  data-done="copied" data-fail="copy failed"
+  onclick="var b=this,s=b.nextElementSibling;
+    navigator.clipboard
+      ?navigator.clipboard.writeText(b.textContent.trim()).then(
+        function(){s.textContent=b.dataset.done},
+        function(){s.textContent=b.dataset.fail})
+      :s.textContent=b.dataset.fail">$BUILD_DATE $GIT_INFO</button><span class="copy-status" role="status"></span>).<br/>
+Except where otherwise noted, content on this site is licensed under a
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><strong>Creative Commons Attribution 4.0 International</strong></a>
+licence.
+'''
 
 extra_css = ["documentation-theme-zensical/css/dyalog.css"]
-# The house style submodule's README and LICENCE are repository files, not
-# site pages: keep them out of the build.
+# The house style submodule's README, LICENCE, example configuration and
+# theme directory are repository files, not site pages: keep them out of the
+# build.
 exclude_docs = """
 /documentation-theme-zensical/README.md
 /documentation-theme-zensical/LICENCE
+/documentation-theme-zensical/zensical.example.toml
+/documentation-theme-zensical/theme/
 """
 # privacy and minify are MkDocs plugins Zensical does not implement; search is
 # built in. macros is deliberately absent: from Zensical 0.0.68 it makes a
@@ -50,17 +69,41 @@ markdown_extensions = [
 ]
 site_url = "https://docs.dyalog.com/"
 
+# Same order as the footer of dyalog.com
+[[project.extra.social]]
+icon = "fontawesome/brands/bluesky"
+link = "https://bsky.app/profile/dyalog.bsky.social"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/facebook-f"
+link = "https://www.facebook.com/DyalogAPL"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Dyalog"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/instagram"
+link = "https://instagram.com/dyalogapl"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin-in"
+link = "https://www.linkedin.com/company/dyalog-ltd-"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/mastodon"
+link = "https://mastodon.social/@dyalog"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/youtube"
+link = "https://www.youtube.com/@DyalogLtd"
+
 [project.theme]
-# Classic drives the header and accents from --md-primary-*/--md-accent-*,
-# which is what dyalog.css sets. The modern variant is deliberately neutral
-# and uses the primary colour in only two places, so the brand barely shows.
-variant = "classic"
-# Orange wordmark in both schemes — matches Dyalog's own dyalog_readme.htm.
-logo = "documentation-theme-zensical/images/dyalog-logo_orange.svg"
-favicon = "documentation-theme-zensical/images/dyalog-ide-cube-2025.2.svg"
-# Fonts are self-hosted by documentation-theme-zensical; skip the Google Fonts request
-font = false
-custom_dir = "overrides"
+# The variant (modern), logo, favicon, self-hosted fonts and palettes are the
+# house defaults in documentation-theme-zensical/theme/mkdocs_theme.yml, which
+# Zensical reads through custom_dir; set a key here to override one. The same
+# directory holds main.html, the outdated-version warning banner.
+custom_dir = "docs/documentation-theme-zensical/theme"
 features = [
     "content.action.view",
     "content.code.copy",
@@ -74,22 +117,6 @@ features = [
     "navigation.sections",
     "navigation.tracking",
 ]
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: light)"
-scheme = "default"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: dark)"
-scheme = "slate"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/moon"
-toggle.name = "Switch to light mode"
 
 [project.extra]
 version_maj = 21

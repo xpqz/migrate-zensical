@@ -467,8 +467,6 @@ def build_tooling_repo(root: Path, overlay: Path, cutover_dir: Path) -> Path:
     # As committed in this repository (LF), whatever the checkout's line endings.
     (cut / "README.root.md").write_bytes(
         (cutover_dir / "README.root.md").read_bytes().replace(b"\r\n", b"\n"))
-    (cut / "overrides").mkdir()
-    shutil.copy2(cutover_dir / "overrides" / "main.html", cut / "overrides" / "main.html")
     _init_repo(tooling)
     git(tooling, "add", "-A")
     git(tooling, "update-index", "--chmod=+x",

@@ -28,8 +28,8 @@ On the clone, in this order:
    templates: every file both trees hold, except INTENTIONALLY_REPLACED)
    differs from upstream's, since copying it would silently revert upstream.
    Then the content transforms, the content overlay, zensical.toml (with
-   --version as its version variables and repo_url from the origin) and
-   overrides/ at the root, the house-style submodule at
+   --version as its version variables and repo_url from the origin), the
+   house-style submodule (which carries the theme defaults and banner) at
    docs/documentation-theme-zensical, this repository's tooling (minus
    tools/cutover/, the PoC project under zensical/ and design/), and the
    MkDocs-only and Docker files deleted, and tools/cutover/README.root.md
@@ -411,9 +411,6 @@ def commit_transform(repo: Path, tooling: Path, *, version: str, repo_url: str,
     convert.remove_mathjax(docs, mounts)
     convert.transform_pages(docs, overlay)
     convert.apply_overlay(overlay, docs)
-    (repo / convert.OVERRIDES_DIR).mkdir(exist_ok=True)
-    shutil.copy2(cut / convert.OVERRIDES_DIR / "main.html",
-                 repo / convert.OVERRIDES_DIR / "main.html")
     _write_toml(repo, convert.merge_configs(root_config, sub_configs),
                 cut / "zensical.toml.template", version, repo_url)
 
